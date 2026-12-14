@@ -1,7 +1,7 @@
 {
-  "source": "local:../agent-bus-local",
-  "ref": "29ac9bd",
+  "source": "local:../agent-bus",
+  "ref": "ac1fc3b",
   "dirty": "",
   "skill_path": "skills/agent-bus",
-  "synced_at": "2026-10-25T10:32:02Z"
+  "synced_at": "2026-12-14T16:44:52Z"
 }
