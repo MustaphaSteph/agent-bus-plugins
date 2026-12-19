@@ -8,9 +8,22 @@ Local message bus for AI agent-to-agent communication. Installs the `agent-bus` 
 |---|---|
 | **65 MCP tools + UI** | Messaging, ask/reply, async asks, truncation-safe inbox previews, exact message fetches, team-scoped send/ask/delegation/boards, roster cleanup, Slack-style multi-project local web cockpit, activity timelines, cockpit dashboards, visible current-work updates, workflow Kanban, channels, capability/role routing, `directory`, project/area-scoped reads, first-class tasks, assignment, acknowledgements, task progress events, task result bundles, cancellation, review gates, handoffs, scope checks, status controls, decisions, memories, session briefs, and final reports. |
 | **`/main <name>` slash command** | Primes a coordinator session to translate natural language ("ask the reviewer", "delegate this", "put worker-2 to sleep", "final merge report") into the right bus calls. No tool names to remember. |
-| **`/listen <name>` slash command** | Turns a session into a silent helper that responds when called. |
+| **`/agent-bus:listen <name>`** | Listen in the bundled Local inbox. |
+| **`/agent-bus:listen-cloud`** | Listen on an existing, separately connected Agent Bus Cloud server. No Local fallback. |
 | **`agent-bus` skill** | The cross-tool playbook bundled as an Agent Skill. Loads on demand via progressive disclosure. |
 | **Stop hook** | Auto-resumes listener sessions that fall out of the inbox loop. Safe no-op for non-listener sessions. |
+
+## Repeated Claude Code prompts
+
+Check the tool name in Claude Code. For the bundled Local server use
+`mcp__plugin_agent-bus_agent-bus__*`; for a separately configured default
+Local or Cloud connection use `mcp__agent-bus__*` or `mcp__agent-bus-cloud__*`
+respectively. Only add a rule to `permissions.allow` if you trust **all**
+tools on that named server, including future writes. Prefer specific tools
+such as `ack_and_wait` for listening. Do not grant shell access or all MCPs.
+Command grants are temporary. See the
+[Claude setup guide](https://github.com/MustaphaSteph/agent-bus/blob/main/docs/setup.md#claude-code-permissions)
+for persistent rules and hosted session limits. Required approvals still apply.
 
 ## Prerequisite
 
