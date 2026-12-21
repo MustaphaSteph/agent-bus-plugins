@@ -25,7 +25,7 @@ Source code for the bus itself lives at <https://github.com/MustaphaSteph/agent-
 Agent Bus CLI 0.43.0+ offers Local `claude-channel --agent <name>`
 and `codex-listen --agent <name> --thread <id> --cwd <path>`.
 Updating this plugin does not update your CLI.
-Install `@agent-bus-connect/cli@0.49.0` or newer and follow the source repository's
+Install `@agent-bus-connect/cli@0.50.0` or newer and follow the source repository's
 `docs/native-wake.md` setup guide. Local bridges need no
 account. They own a dedicated receiving agent, record a reply before ack,
 and must not share that inbox with `/listen` or a Stop-hook consumer. Claude
