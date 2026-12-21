@@ -9,10 +9,10 @@
 #   - agent-bus CLI is not on PATH
 #   - the session has no listener marker (i.e. this session never ran /listen)
 #   - stop_hook_active is already true (avoid loops)
-#   - any unexpected error
 #
-# Opt-in: Codex only invokes plugin-bundled hooks when
-#         [features].plugin_hooks = true in ~/.codex/config.toml.
+# Check the host binary's codex features list for hooks. Review this plugin
+# hook in /hooks (CLI) or Settings > Hooks (Desktop); availability is not trust.
+# This handler polls only the Local bus, never Agent Bus Cloud.
 
 set -e
 

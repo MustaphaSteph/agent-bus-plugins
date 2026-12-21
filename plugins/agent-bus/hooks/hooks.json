@@ -1,11 +1,11 @@
 {
   "$comment": [
-    "OPT-IN HOOK: Codex gates plugin-bundled hooks behind [features].plugin_hooks = true in ~/.codex/config.toml.",
-    "Without that flag, this file is inert. Enable it then reinstall the plugin to activate.",
+    "Check the host binary's codex features list for hooks. The removed plugin_hooks feature is not an activation switch.",
+    "Feature availability is not trust. Review this plugin hook in /hooks (CLI) or Settings > Hooks (Desktop).",
     "",
     "What it does: when the Codex agent finishes a turn (Stop event), the script",
     "checks if this session is in listener mode (has a marker file written by /listen).",
-    "If so, it asks agent-bus poll-inbox to decide whether to keep the agent in the",
+    "If so, it asks Local agent-bus poll-inbox to decide whether to keep the agent in the",
     "inbox loop (returning a Stop-hook block decision) or let control return to the user.",
     "",
     "Safe behaviors:",
@@ -13,9 +13,8 @@
     "- no-op if no listener marker exists for this session",
     "- no-op if stop_hook_active is already true (loop guard)",
     "",
-    "If you DO NOT want listener resilience via this hook, leave [features].plugin_hooks",
-    "disabled (default). Listener mode still works fine via the long-blocking",
-    "inbox(wait_s=110) tool call alone."
+    "The hook does not contact Agent Bus Cloud or start a session.",
+    "Without this hook, a listener can still use inbox(wait_s=110)."
   ],
   "hooks": {
     "Stop": [
