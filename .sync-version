@@ -1,7 +1,7 @@
 {
-  "source": "local:../agent-bus",
-  "ref": "ca801bb",
+  "source": "local:/private/tmp/release055-agent-bus",
+  "ref": "f2f52d2",
   "dirty": "",
   "skill_path": "skills/agent-bus",
-  "synced_at": "2026-12-28T21:50:47Z"
+  "synced_at": "2027-01-01T10:50:13Z"
 }
